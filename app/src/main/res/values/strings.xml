@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">JobRadar</string>
+
+    <string name="tab_search">Поиск</string>
+    <string name="tab_favorites">Избранное</string>
+    <string name="tab_applications">Отклики</string>
+    <string name="tab_settings">Профиль</string>
+
+    <string name="search_hint">Профессия или технология</string>
+    <string name="search_title">Найдём работу по твоему стеку</string>
+    <string name="sort_new">По дате</string>
+    <string name="sort_salary">По зарплате</string>
+    <string name="filter_kazakhstan">Можно работать из Казахстана</string>
+    <string name="tag_remote">Удалённо</string>
+    <string name="tag_kazakhstan">Можно из Казахстана</string>
+    <string name="company_unknown">Компания не указана</string>
+    <string name="filters">Фильтры</string>
+    <string name="filters_count">Фильтры: %1$d</string>
+    <string name="filter_salary">Зарплата в месяц от</string>
+    <string name="filter_salary_help">Вакансии без указанной зарплаты будут скрыты</string>
+    <string name="filter_only_salary">Только с указанной зарплатой</string>
+    <string name="filter_level">Уровень</string>
+    <string name="list_header">%1$s · показано %2$d · обновлено %3$s</string>
+    <string name="loading">Загружаем вакансии…</string>
+
+    <string name="level_junior">Junior</string>
+    <string name="level_middle">Middle</string>
+    <string name="level_senior">Senior</string>
+    <string name="level_lead">Lead</string>
+
+    <string name="status_saved">В избранном</string>
+    <string name="status_applied">Отклик отправлен</string>
+    <string name="status_interview">Интервью</string>
+    <string name="status_offer">Оффер</string>
+    <string name="status_rejected">Отказ</string>
+    <string name="all">Все</string>
+    <string name="chip_count">%1$s %2$d</string>
+
+    <string name="salary_unknown">Зарплата не указана</string>
+    <string name="salary_range">%1$s – %2$s %3$s</string>
+    <string name="salary_from">от %1$s %2$s</string>
+    <string name="salary_to">до %1$s %2$s</string>
+    <string name="salary_exact">%1$s %2$s</string>
+    <string name="location_anywhere">Из любой страны</string>
+
+    <string name="my_application">Мой отклик</string>
+    <string name="note">Заметка</string>
+    <string name="note_hint">Например: созвон во вторник, спросить про стек</string>
+    <string name="salary_note">за месяц, примерно по текущему курсу</string>
+    <string name="description">Описание</string>
+    <string name="no_description">Описания нет. Подробности на сайте.</string>
+    <string name="remove_title">Удалить отклик?</string>
+    <string name="remove_text">Этап и заметка будут удалены. Сама вакансия останется в поиске.</string>
+
+    <string name="action_respond">Откликнуться</string>
+    <string name="action_open_again">Открыть на сайте</string>
+    <string name="respond_marked">Отклик добавлен в список. Не отправили? Этап можно поменять.</string>
+    <string name="action_save">Добавить в избранное</string>
+    <string name="action_saved">Убрать из избранного</string>
+    <string name="action_save_note">Сохранить заметку</string>
+    <string name="action_remove">Удалить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_back">Назад</string>
+    <string name="action_clear">Очистить</string>
+    <string name="action_retry">Повторить</string>
+    <string name="action_show">Показать</string>
+    <string name="action_reset_filters">Сбросить</string>
+    <string name="action_load_more">Загрузить ещё</string>
+    <string name="action_check_now">Проверить сейчас</string>
+
+    <string name="error_title">Не удалось загрузить</string>
+    <string name="error_no_internet">Нет подключения к интернету.</string>
+    <string name="error_timeout">Сервер слишком долго не отвечает.</string>
+    <string name="error_server">Ошибка на сервере. Попробуйте позже.</string>
+    <string name="error_too_many">Слишком много запросов. Подождите минуту.</string>
+    <string name="error_no_access">Сайт не дал доступ. Для hh.ru нужен токен приложения.</string>
+    <string name="error_bad_data">Сервер прислал данные, которые не удалось прочитать.</string>
+    <string name="offline_banner">%1$s Показаны сохранённые вакансии.</string>
+
+    <string name="nothing_found_title">Ничего не нашлось</string>
+    <string name="nothing_found_text">Попробуйте другое слово, например Kotlin или Android.</string>
+    <string name="type_title">Что ищем?</string>
+    <string name="type_text">Введите технологию или должность, или выберите стек выше.</string>
+    <string name="filtered_out_title">Фильтры скрыли все вакансии</string>
+    <string name="filtered_out_text">Уменьшите зарплату или сбросьте фильтры.</string>
+    <string name="not_found_title">Вакансии больше нет</string>
+    <string name="not_found_text">Она пропала из поиска и не была сохранена.</string>
+    <string name="no_applications_title">Откликов пока нет</string>
+    <string name="no_applications_text">Нажмите «Откликнуться», и вакансия появится здесь.</string>
+    <string name="no_favorites_title">В избранном пусто</string>
+    <string name="no_favorites_text">Нажмите на сердечко, чтобы вернуться к вакансии позже.</string>
+    <string name="favorites_subtitle">Вакансии, к которым хочется вернуться</string>
+    <string name="applications_subtitle">Где вы сейчас с каждой компанией</string>
+    <string name="no_status_title">На этом этапе пусто</string>
+    <string name="no_status_text">Этап меняется на странице вакансии.</string>
+
+    <string name="source_title">Где искать</string>
+    <string name="source_himalayas">Himalayas</string>
+    <string name="source_hh">hh.ru</string>
+    <string name="hh_no_token">Токен hh.ru не добавлен, поэтому поиск на hh.ru вернёт ошибку доступа. Himalayas работает без ключа.</string>
+    <string name="notifications_title">Новые вакансии</string>
+    <string name="notifications_text">Проверять последний поиск дважды в день и присылать уведомление</string>
+    <string name="notifications_denied">Уведомления запрещены. Разрешите их в настройках телефона.</string>
+    <string name="check_started">Проверка запущена. Если появится новое, придёт уведомление.</string>
+    <string name="attribution">Вакансии предоставлены Himalayas (himalayas.app) и hh.ru. Зарплаты пересчитаны в тенге за месяц приблизительно. Rates By Exchange Rate API (exchangerate-api.com).</string>
+    <string name="no_browser">На телефоне нет браузера</string>
+
+    <string name="channel_new_vacancies">Новые вакансии</string>
+    <string name="notification_query">По запросу «%1$s»</string>
+    <plurals name="new_vacancies">
+        <item quantity="one">%1$d новая вакансия</item>
+        <item quantity="few">%1$d новые вакансии</item>
+        <item quantity="many">%1$d новых вакансий</item>
+        <item quantity="other">%1$d новых вакансий</item>
+    </plurals>
+</resources>
