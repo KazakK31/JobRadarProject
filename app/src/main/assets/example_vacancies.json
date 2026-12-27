@@ -1,0 +1,551 @@
+{
+  "items": [
+    {
+      "id": "1",
+      "name": "Junior Android-разработчик",
+      "employer": {
+        "name": "Дала Софт"
+      },
+      "area": {
+        "name": "Алматы"
+      },
+      "experience": {
+        "id": "noExperience"
+      },
+      "schedule": {
+        "id": "fullDay"
+      },
+      "salary": {
+        "from": 250000,
+        "to": 350000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Помогать команде с экранами мобильного банка.",
+        "requirement": "Базовый Kotlin, Android Studio, Git. Свой учебный проект будет плюсом."
+      },
+      "published_at": "2026-12-24T10:00:00+0500"
+    },
+    {
+      "id": "2",
+      "name": "Android-разработчик (Kotlin)",
+      "employer": {
+        "name": "Көк Тех"
+      },
+      "area": {
+        "name": "Астана"
+      },
+      "experience": {
+        "id": "between1And3"
+      },
+      "schedule": {
+        "id": "fullDay"
+      },
+      "salary": {
+        "from": 450000,
+        "to": 650000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Развивать приложение доставки, писать новые экраны.",
+        "requirement": "Kotlin, Jetpack Compose, Coroutines, Room, Retrofit."
+      },
+      "published_at": "2026-12-23T10:00:00+0500"
+    },
+    {
+      "id": "3",
+      "name": "Middle Android Developer",
+      "employer": {
+        "name": "Сары Арқа Digital"
+      },
+      "area": {
+        "name": "Караганда"
+      },
+      "experience": {
+        "id": "between1And3"
+      },
+      "schedule": {
+        "id": "remote"
+      },
+      "salary": {
+        "from": 500000,
+        "to": 700000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Поддерживать приложение для водителей.",
+        "requirement": "Kotlin, Jetpack Compose, MVVM, WorkManager, опыт от года."
+      },
+      "published_at": "2026-12-22T10:00:00+0500"
+    },
+    {
+      "id": "4",
+      "name": "Senior Android-разработчик",
+      "employer": {
+        "name": "Алтын Код"
+      },
+      "area": {
+        "name": "Алматы"
+      },
+      "experience": {
+        "id": "between3And6"
+      },
+      "schedule": {
+        "id": "remote"
+      },
+      "salary": {
+        "from": 800000,
+        "to": 1100000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Вести архитектуру приложения и проверять код команды.",
+        "requirement": "Kotlin, Jetpack Compose, Clean Architecture, тесты, опыт от трёх лет."
+      },
+      "published_at": "2026-12-21T10:00:00+0500"
+    },
+    {
+      "id": "5",
+      "name": "Стажёр Android",
+      "employer": {
+        "name": "Тау Лаб"
+      },
+      "area": {
+        "name": "Алматы"
+      },
+      "experience": {
+        "id": "noExperience"
+      },
+      "schedule": {
+        "id": "fullDay"
+      },
+      "salary": {
+        "from": 150000,
+        "to": 200000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Учиться на задачах команды вместе с наставником.",
+        "requirement": "Основы Kotlin или Java, желание учиться."
+      },
+      "published_at": "2026-12-20T10:00:00+0500"
+    },
+    {
+      "id": "6",
+      "name": "Kotlin backend-разработчик",
+      "employer": {
+        "name": "Жібек Pay"
+      },
+      "area": {
+        "name": "Астана"
+      },
+      "experience": {
+        "id": "between1And3"
+      },
+      "schedule": {
+        "id": "remote"
+      },
+      "salary": {
+        "from": 550000,
+        "to": 750000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Писать сервисы для платежей.",
+        "requirement": "Kotlin, Spring Boot, PostgreSQL, Docker."
+      },
+      "published_at": "2026-12-19T10:00:00+0500"
+    },
+    {
+      "id": "7",
+      "name": "Разработчик интерфейсов Jetpack Compose",
+      "employer": {
+        "name": "Нұр Студия"
+      },
+      "area": {
+        "name": "Шымкент"
+      },
+      "experience": {
+        "id": "between1And3"
+      },
+      "schedule": {
+        "id": "remote"
+      },
+      "salary": {
+        "from": 400000,
+        "to": 600000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Собирать экраны по макетам Figma.",
+        "requirement": "Kotlin, Android, Jetpack Compose, анимации."
+      },
+      "published_at": "2026-12-18T10:00:00+0500"
+    },
+    {
+      "id": "8",
+      "name": "Junior Flutter-разработчик",
+      "employer": {
+        "name": "Дала Софт"
+      },
+      "area": {
+        "name": "Алматы"
+      },
+      "experience": {
+        "id": "noExperience"
+      },
+      "schedule": {
+        "id": "fullDay"
+      },
+      "salary": {
+        "from": 230000,
+        "to": 330000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Исправлять ошибки и делать простые экраны.",
+        "requirement": "Dart, Flutter, Git."
+      },
+      "published_at": "2026-12-24T10:00:00+0500"
+    },
+    {
+      "id": "9",
+      "name": "Flutter-разработчик",
+      "employer": {
+        "name": "Самал Apps"
+      },
+      "area": {
+        "name": "Астана"
+      },
+      "experience": {
+        "id": "between1And3"
+      },
+      "schedule": {
+        "id": "remote"
+      },
+      "salary": {
+        "from": 450000,
+        "to": 650000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Развивать приложение клиники для Android и iOS.",
+        "requirement": "Flutter, Dart, BLoC, REST API."
+      },
+      "published_at": "2026-12-22T10:00:00+0500"
+    },
+    {
+      "id": "10",
+      "name": "Senior Flutter Developer",
+      "employer": {
+        "name": "Алтын Код"
+      },
+      "area": {
+        "name": "Алматы"
+      },
+      "experience": {
+        "id": "between3And6"
+      },
+      "schedule": {
+        "id": "remote"
+      },
+      "salary": {
+        "from": 750000,
+        "to": 1000000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Отвечать за архитектуру и релизы.",
+        "requirement": "Flutter, Dart, CI/CD, опыт от трёх лет."
+      },
+      "published_at": "2026-12-17T10:00:00+0500"
+    },
+    {
+      "id": "11",
+      "name": "Junior iOS-разработчик",
+      "employer": {
+        "name": "Самал Apps"
+      },
+      "area": {
+        "name": "Алматы"
+      },
+      "experience": {
+        "id": "noExperience"
+      },
+      "schedule": {
+        "id": "fullDay"
+      },
+      "salary": {
+        "from": 250000,
+        "to": 350000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Делать экраны и писать тесты.",
+        "requirement": "Swift, UIKit или SwiftUI, Git."
+      },
+      "published_at": "2026-12-23T10:00:00+0500"
+    },
+    {
+      "id": "12",
+      "name": "iOS-разработчик",
+      "employer": {
+        "name": "Көк Тех"
+      },
+      "area": {
+        "name": "Астана"
+      },
+      "experience": {
+        "id": "between1And3"
+      },
+      "schedule": {
+        "id": "remote"
+      },
+      "salary": {
+        "from": 500000,
+        "to": 750000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Развивать приложение доставки для iOS.",
+        "requirement": "Swift, SwiftUI, Combine, опыт от года."
+      },
+      "published_at": "2026-12-21T10:00:00+0500"
+    },
+    {
+      "id": "13",
+      "name": "Junior Java-разработчик",
+      "employer": {
+        "name": "Жібек Pay"
+      },
+      "area": {
+        "name": "Алматы"
+      },
+      "experience": {
+        "id": "noExperience"
+      },
+      "schedule": {
+        "id": "fullDay"
+      },
+      "salary": {
+        "from": 250000,
+        "to": 380000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Писать и тестировать небольшие сервисы.",
+        "requirement": "Java, основы Spring, SQL."
+      },
+      "published_at": "2026-12-24T10:00:00+0500"
+    },
+    {
+      "id": "14",
+      "name": "Java-разработчик",
+      "employer": {
+        "name": "Сары Арқа Digital"
+      },
+      "area": {
+        "name": "Караганда"
+      },
+      "experience": {
+        "id": "between1And3"
+      },
+      "schedule": {
+        "id": "fullDay"
+      },
+      "salary": {
+        "from": 450000,
+        "to": 700000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Поддерживать систему учёта склада.",
+        "requirement": "Java 17, Spring Boot, PostgreSQL."
+      },
+      "published_at": "2026-12-20T10:00:00+0500"
+    },
+    {
+      "id": "15",
+      "name": "Senior Java Developer",
+      "employer": {
+        "name": "Нұр Студия"
+      },
+      "area": {
+        "name": "Астана"
+      },
+      "experience": {
+        "id": "between3And6"
+      },
+      "schedule": {
+        "id": "remote"
+      },
+      "salary": {
+        "from": 800000,
+        "to": 1150000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Проектировать сервисы и вести команду из трёх человек.",
+        "requirement": "Java, Spring, Kafka, опыт от трёх лет."
+      },
+      "published_at": "2026-12-16T10:00:00+0500"
+    },
+    {
+      "id": "16",
+      "name": "Junior Python-разработчик",
+      "employer": {
+        "name": "Тау Лаб"
+      },
+      "area": {
+        "name": "Алматы"
+      },
+      "experience": {
+        "id": "noExperience"
+      },
+      "schedule": {
+        "id": "remote"
+      },
+      "salary": {
+        "from": 220000,
+        "to": 320000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Писать скрипты и ботов.",
+        "requirement": "Python, SQL, Git."
+      },
+      "published_at": "2026-12-24T10:00:00+0500"
+    },
+    {
+      "id": "17",
+      "name": "Python-разработчик",
+      "employer": {
+        "name": "Самал Apps"
+      },
+      "area": {
+        "name": "Астана"
+      },
+      "experience": {
+        "id": "between1And3"
+      },
+      "schedule": {
+        "id": "remote"
+      },
+      "salary": {
+        "from": 420000,
+        "to": 650000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Развивать API клиники.",
+        "requirement": "Python, FastAPI или Django, PostgreSQL."
+      },
+      "published_at": "2026-12-21T10:00:00+0500"
+    },
+    {
+      "id": "18",
+      "name": "Аналитик данных",
+      "employer": {
+        "name": "Жібек Pay"
+      },
+      "area": {
+        "name": "Алматы"
+      },
+      "experience": {
+        "id": "between1And3"
+      },
+      "schedule": {
+        "id": "fullDay"
+      },
+      "salary": {
+        "from": 400000,
+        "to": 600000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Готовить отчёты и находить закономерности.",
+        "requirement": "Python, SQL, Power BI."
+      },
+      "published_at": "2026-12-18T10:00:00+0500"
+    },
+    {
+      "id": "19",
+      "name": "Junior QA Engineer",
+      "employer": {
+        "name": "Көк Тех"
+      },
+      "area": {
+        "name": "Астана"
+      },
+      "experience": {
+        "id": "noExperience"
+      },
+      "schedule": {
+        "id": "fullDay"
+      },
+      "salary": {
+        "from": 200000,
+        "to": 300000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Проверять приложение вручную и описывать ошибки.",
+        "requirement": "Внимательность, тест-кейсы, основы SQL."
+      },
+      "published_at": "2026-12-24T10:00:00+0500"
+    },
+    {
+      "id": "20",
+      "name": "QA Engineer",
+      "employer": {
+        "name": "Дала Софт"
+      },
+      "area": {
+        "name": "Алматы"
+      },
+      "experience": {
+        "id": "between1And3"
+      },
+      "schedule": {
+        "id": "remote"
+      },
+      "salary": {
+        "from": 350000,
+        "to": 550000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Тестировать мобильный банк на Android и iOS.",
+        "requirement": "Postman, Charles, тест-планы, опыт от года."
+      },
+      "published_at": "2026-12-22T10:00:00+0500"
+    },
+    {
+      "id": "21",
+      "name": "QA Automation Engineer",
+      "employer": {
+        "name": "Алтын Код"
+      },
+      "area": {
+        "name": "Алматы"
+      },
+      "experience": {
+        "id": "between1And3"
+      },
+      "schedule": {
+        "id": "remote"
+      },
+      "salary": {
+        "from": 500000,
+        "to": 750000,
+        "currency": "KZT"
+      },
+      "snippet": {
+        "responsibility": "Писать автотесты для Android.",
+        "requirement": "Kotlin или Java, Espresso, CI/CD."
+      },
+      "published_at": "2026-12-19T10:00:00+0500"
+    }
+  ],
+  "pages": 1
+}
