@@ -96,3 +96,15 @@ val AuthError.message: Int
         AuthError.EMAIL_TAKEN -> R.string.auth_email_taken
         AuthError.WRONG_LOGIN -> R.string.auth_wrong_login
     }
+
+/** Translate country names only; preserve cities and unrecognised locations. */
+private val countryCodesByEnglishName: Map<String, String> by lazy {
+    Locale.getISOCountries().associateBy { code ->
+        Locale("", code).getDisplayCountry(Locale.ENGLISH).lowercase(Locale.ROOT)
+    }
+}
+
+fun translateCountry(name: String, locale: Locale): String {
+    val code = countryCodesByEnglishName[name.trim().lowercase(Locale.ROOT)] ?: return name
+    return Locale("", code).getDisplayCountry(locale).ifBlank { name }
+}

@@ -34,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
@@ -133,6 +134,7 @@ fun SalaryText(salary: Salary?, modifier: Modifier = Modifier) {
 
 @Composable
 fun CompanyRow(vacancy: Vacancy) {
+    val locale = LocalConfiguration.current.locales[0]
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -147,7 +149,7 @@ fun CompanyRow(vacancy: Vacancy) {
             )
             Text(
                 text = listOfNotNull(
-                    vacancy.locations.joinToString(", ").ifBlank { stringResource(R.string.location_anywhere) },
+                    vacancy.locations.joinToString(", ") { translateCountry(it, locale) }.ifBlank { stringResource(R.string.location_anywhere) },
                     vacancy.publishedAt?.toDay(),
                 ).joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,
