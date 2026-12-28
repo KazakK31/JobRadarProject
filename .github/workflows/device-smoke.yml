@@ -1,0 +1,91 @@
+name: Android device smoke test
+on:
+  push:
+    branches: ['test/jobradar-device-smoke']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+      - name: Prepare emulator
+        run: |
+          sudo chmod a+rw /dev/kvm
+          sdkmanager --install "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64"
+          echo no | avdmanager create avd --force --name jobradar_ci --package "system-images;android-35;google_apis;x86_64"
+      - name: Launch emulator and verify auth, guest and profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p smoke-artifacts
+          nohup "$ANDROID_HOME/emulator/emulator" -avd jobradar_ci -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > smoke-artifacts/emulator.log 2>&1 &
+          timeout 240 adb wait-for-device
+          timeout 240 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 3; done'
+          adb shell input keyevent 82
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell wm size 1080x2400
+          adb shell wm density 420
+          adb install -r app/build/outputs/apk/debug/app-debug.apk
+          adb logcat -c
+          adb shell am start -W -n com.example.jobradar/.MainActivity
+          python3 - <<'PY'
+          import re, subprocess, time, xml.etree.ElementTree as ET
+          def adb(*args):
+              return subprocess.check_output(["adb", *args], stderr=subprocess.STDOUT)
+          def snapshot(name):
+              with open("smoke-artifacts/" + name + ".png", "wb") as f:
+                  f.write(adb("exec-out", "screencap", "-p"))
+          def nodes():
+              adb("shell", "uiautomator", "dump", "/sdcard/jobradar.xml")
+              return ET.fromstring(adb("shell", "cat", "/sdcard/jobradar.xml")).iter("node")
+          def find(labels, scroll=False, attempts=12):
+              for i in range(attempts):
+                  try:
+                      for n in nodes():
+                          if n.get("text") in labels or n.get("content-desc") in labels:
+                              bounds = [int(x) for x in re.findall(r"\d+", n.get("bounds", ""))]
+                              if len(bounds)==4 and bounds[2]>bounds[0] and bounds[3]>bounds[1]:
+                                  return (bounds[0]+bounds[2])//2, (bounds[1]+bounds[3])//2
+                  except (subprocess.CalledProcessError, ET.ParseError):
+                      pass
+                  if scroll and i % 2 == 1:
+                      adb("shell", "input", "swipe", "540", "1900", "540", "700", "300")
+                  time.sleep(2)
+              raise AssertionError("Missing UI element: " + repr(labels))
+          def tap(labels, scroll=False):
+              x,y = find(labels, scroll)
+              adb("shell", "input", "tap", str(x), str(y))
+              time.sleep(3)
+          find(["Sign up", "Регистрация", "Тіркелу"])
+          snapshot("01-auth")
+          tap(["Continue without an account", "Продолжить без аккаунта", "Аккаунтсыз жалғастыру"], scroll=True)
+          find(["Profile", "Профиль"])
+          snapshot("02-search")
+          tap(["Profile", "Профиль"])
+          find(["You are a guest", "Вы гость", "Сіз қонақсыз"], scroll=True)
+          snapshot("03-profile")
+          assert adb("shell", "pidof", "com.example.jobradar").strip(), "App process stopped"
+          print("PASS: app launched, auth displayed, guest session entered, profile displayed")
+          PY
+          adb logcat -d -b crash > smoke-artifacts/crash.log
+          if grep -q 'Process: com.example.jobradar,' smoke-artifacts/crash.log; then cat smoke-artifacts/crash.log; exit 1; fi
+      - name: Upload device evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: device-smoke-evidence
+          path: smoke-artifacts/
