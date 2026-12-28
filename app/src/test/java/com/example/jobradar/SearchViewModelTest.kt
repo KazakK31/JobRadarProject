@@ -18,11 +18,13 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Before
@@ -202,9 +204,13 @@ class SearchViewModelTest {
     fun `empty answer and empty text have different messages`() = runTest {
         source.pages = listOf(emptyList())
         val viewModel = createViewModel()
-        viewModel.waitFor(SearchContent.NOTHING_FOUND)
+        val emptyAnswerState = viewModel.waitFor(SearchContent.NOTHING_FOUND)
+
         viewModel.onTextChange("")
-        viewModel.waitFor(SearchContent.TYPE_SOMETHING)
+        val emptyTextState = viewModel.waitFor(SearchContent.TYPE_SOMETHING)
+
+        assertNotEquals(emptyAnswerState.content, emptyTextState.content)
+        advanceUntilIdle()
     }
 
     @Test
