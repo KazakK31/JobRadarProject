@@ -53,7 +53,6 @@ import com.example.jobradar.feature.details.DetailsViewModel
 import com.example.jobradar.feature.search.SearchScreen
 import com.example.jobradar.feature.search.SearchViewModel
 import com.example.jobradar.feature.settings.SettingsScreen
-import com.example.jobradar.feature.settings.SettingsViewModel
 import com.example.jobradar.model.VacancyItem
 
 private enum class Tab(val route: String, @StringRes val title: Int, val icon: ImageVector) {
@@ -170,21 +169,7 @@ private fun Screens(navController: NavHostController, modifier: Modifier) {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             ApplicationsScreen(state, viewModel::select, openDetails)
         }
-        composable(Tab.SETTINGS.route) {
-            val viewModel: SettingsViewModel = viewModel(factory = AppViewModelFactory)
-            val settings by viewModel.settings.collectAsStateWithLifecycle()
-            SettingsScreen(
-                settings = settings,
-                hasHhToken = viewModel.hasHhToken,
-                onSourceClick = viewModel::setSource,
-                onNotificationsChange = viewModel::setNotificationsOn,
-                onCheckNow = {
-                    viewModel.checkNow()
-                    Toast.makeText(context, R.string.check_started, Toast.LENGTH_SHORT).show()
-                },
-            )
-        }
-        composable("$DETAILS/{$ARG_VACANCY_ID}") {
+        composable(Tab.SETTINGS.route) {") {
             val viewModel: DetailsViewModel = viewModel(factory = AppViewModelFactory)
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             DetailsScreen(
