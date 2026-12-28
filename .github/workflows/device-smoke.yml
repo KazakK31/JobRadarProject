@@ -32,6 +32,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          command -v adb
           mkdir -p smoke-artifacts
           nohup "$ANDROID_HOME/emulator/emulator" -avd jobradar_ci -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > smoke-artifacts/emulator.log 2>&1 &
           timeout 240 adb wait-for-device
