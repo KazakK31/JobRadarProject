@@ -52,14 +52,12 @@ import com.example.jobradar.feature.details.DetailsScreen
 import com.example.jobradar.feature.details.DetailsViewModel
 import com.example.jobradar.feature.search.SearchScreen
 import com.example.jobradar.feature.search.SearchViewModel
-import com.example.jobradar.feature.settings.SettingsScreen
 import com.example.jobradar.model.VacancyItem
 
 private enum class Tab(val route: String, @StringRes val title: Int, val icon: ImageVector) {
     SEARCH("search", R.string.tab_search, Icons.Filled.Search),
     FAVORITES("favorites", R.string.tab_favorites, Icons.Filled.Favorite),
     APPLICATIONS("applications", R.string.tab_applications, Icons.Filled.Email),
-    SETTINGS("settings", R.string.tab_settings, Icons.Filled.Person),
 }
 
 private const val DETAILS = "details"
@@ -169,7 +167,6 @@ private fun Screens(navController: NavHostController, modifier: Modifier) {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             ApplicationsScreen(state, viewModel::select, openDetails)
         }
-        composable(Tab.SETTINGS.route) {") {
             val viewModel: DetailsViewModel = viewModel(factory = AppViewModelFactory)
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             DetailsScreen(
