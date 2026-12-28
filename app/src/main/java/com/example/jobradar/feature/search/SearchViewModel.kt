@@ -49,6 +49,7 @@ data class SearchUiState(
     /** null, если человек пользуется приложением как гость. */
     val userName: String? = null,
     val recent: List<String> = emptyList(),
+    val hasUnfilteredResults: Boolean = false,
 ) {
     val content: SearchContent
         get() = when {
@@ -56,7 +57,7 @@ data class SearchUiState(
             text.isBlank() && !isLoading -> SearchContent.TYPE_SOMETHING
             isLoading -> SearchContent.LOADING
             // Кэш есть, но фильтры скрыли все вакансии.
-            updatedAt != null && filter.activeCount > 0 -> SearchContent.FILTERED_OUT
+            updatedAt != null && filter.activeCount > 0 && hasUnfilteredResults -> SearchContent.FILTERED_OUT
             error != null -> SearchContent.ERROR
             else -> SearchContent.NOTHING_FOUND
         }
@@ -73,7 +74,11 @@ class SearchViewModel(
 ) : ViewModel() {
 
     private data class Input(val accountId: Long?, val query: SearchQuery, val filter: VacancyFilter)
-    private data class Cached(val items: List<VacancyItem>, val info: SearchInfo?)
+    private data class Cached(
+        val items: List<VacancyItem>,
+        val info: SearchInfo?,
+        val hasUnfilteredResults: Boolean = false,
+    )
     private data class Status(
         val isLoading: Boolean = true,
         val isLoadingMore: Boolean = false,
@@ -104,12 +109,24 @@ class SearchViewModel(
                     else -> vacancies.observeSaved(current.query, current.filter)
                 }
             }
+            // Empty server results are different from real vacancies hidden by filters.
+            val hasUnfilteredResults = info.map { it != null }
+                .distinctUntilChanged()
+                .flatMapLatest { isLoaded ->
+                    if (isLoaded && !current.query.isBlank) {
+                        vacancies.observeVacancies(current.query, VacancyFilter.NONE)
+                            .map { it.isNotEmpty() }
+                    } else {
+                        flowOf(false)
+                    }
+                }
             combine(
                 found,
                 info,
                 applications.byVacancy,
-            ) { found, info, applied ->
-                Cached(found.map { VacancyItem(it, applied[it.id]) }, info)
+                hasUnfilteredResults,
+            ) { found, info, applied, hasResults ->
+                Cached(found.map { VacancyItem(it, applied[it.id]) }, info, hasResults)
             }
         }
     }
@@ -129,6 +146,7 @@ class SearchViewModel(
             error = status.error,
             userName = account?.name,
             recent = recent,
+            hasUnfilteredResults = cached.hasUnfilteredResults,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SearchUiState())
 

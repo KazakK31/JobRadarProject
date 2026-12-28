@@ -1,6 +1,8 @@
 package com.example.jobradar.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.background
+import androidx.compose.ui.Modifier
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
@@ -117,3 +119,16 @@ fun JobRadarTheme(content: @Composable () -> Unit) {
         content = content,
     )
 }
+
+// Shared palette used by the redesigned auth, profile and search screens.
+val Ink = Color(0xFF20152D)
+val Lemon = Color(0xFFE9F59A)
+val Lavender = Color(0xFFD9C4FA)
+val Rose = Color(0xFFFFB3D2)
+val Sage = Color(0xFFC2E9C9)
+val Panel: Color
+    @Composable get() = MaterialTheme.colorScheme.surfaceContainer
+val PanelLight: Color
+    @Composable get() = MaterialTheme.colorScheme.surfaceVariant
+val GlowBrush = Brush.linearGradient(listOf(Lavender, Rose, Lemon))
+fun Modifier.glow(): Modifier = background(GlowBrush)
