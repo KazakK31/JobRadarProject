@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -16,10 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -32,6 +30,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.jobradar.R
@@ -42,14 +41,16 @@ import com.example.jobradar.model.Vacancy
 import com.example.jobradar.model.VacancyItem
 import com.example.jobradar.ui.CompanyRow
 import com.example.jobradar.ui.FavoriteButton
-import com.example.jobradar.ui.GradientHeader
+import com.example.jobradar.ui.GlowButton
+import com.example.jobradar.ui.Ink
 import com.example.jobradar.ui.LoadingCards
 import com.example.jobradar.ui.MessageView
-import com.example.jobradar.ui.OnHeader
-import com.example.jobradar.ui.SalaryText
+import com.example.jobradar.ui.PillButton
 import com.example.jobradar.ui.StageTrack
 import com.example.jobradar.ui.VacancyTags
+import com.example.jobradar.ui.glow
 import com.example.jobradar.ui.label
+import com.example.jobradar.ui.salaryText
 
 @Composable
 fun DetailsScreen(
@@ -110,29 +111,24 @@ fun DetailsScreen(
 
 @Composable
 private fun TopRow(canRemove: Boolean, onBack: () -> Unit, onRemoveClick: () -> Unit) {
-    GradientHeader {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 4.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            IconButton(onClick = onBack) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.action_back),
-                    tint = OnHeader,
-                )
-            }
-            if (canRemove) {
-                IconButton(onClick = onRemoveClick) {
-                    Icon(
-                        imageVector = Icons.Filled.Delete,
-                        contentDescription = stringResource(R.string.action_remove),
-                        tint = OnHeader,
-                    )
-                }
-            }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        PillButton(
+            icon = Icons.AutoMirrored.Filled.ArrowBack,
+            description = stringResource(R.string.action_back),
+            onClick = onBack,
+        )
+        if (canRemove) {
+            PillButton(
+                icon = Icons.Filled.Delete,
+                description = stringResource(R.string.action_remove),
+                onClick = onRemoveClick,
+            )
         }
     }
 }
@@ -148,7 +144,7 @@ private fun VacancyContent(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(20.dp),
+            .padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         // На планшете текст не растягивается на всю ширину, иначе его трудно читать.
@@ -158,17 +154,8 @@ private fun VacancyContent(
                 .fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(vacancy.title, style = MaterialTheme.typography.headlineSmall)
-                SalaryText(vacancy.salary)
-                if (vacancy.salary != null && vacancy.source != SourceId.HEADHUNTER) {
-                    Text(
-                        text = stringResource(R.string.salary_note),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
+            Text(vacancy.title, style = MaterialTheme.typography.headlineMedium)
+            SalaryCard(vacancy)
             CompanyRow(vacancy)
             VacancyTags(vacancy)
             ApplicationBlock(item.application, onStatusClick, onSaveNote)
@@ -184,24 +171,56 @@ private fun VacancyContent(
     }
 }
 
+/** Главное в вакансии: зарплата на светящейся карточке. */
+@Composable
+private fun SalaryCard(vacancy: Vacancy) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.large)
+            .glow()
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.salary_month),
+            style = MaterialTheme.typography.bodyMedium,
+            color = Ink,
+        )
+        Text(
+            text = salaryText(vacancy.salary),
+            style = MaterialTheme.typography.headlineSmall,
+            color = Ink,
+        )
+        if (vacancy.salary != null && vacancy.source == SourceId.HIMALAYAS) {
+            Text(
+                text = stringResource(R.string.salary_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = Ink,
+            )
+        }
+    }
+}
+
 /** Всегда видна внизу: откликнуться можно, не прокручивая описание. */
 @Composable
 private fun RespondBar(item: VacancyItem, onFavoriteClick: () -> Unit, onRespond: () -> Unit) {
     val status = item.application?.status
     val isSent = status != null && status != ApplicationStatus.SAVED
+    if (isSent && item.vacancy.url.isEmpty()) return // у примера нет сайта, открывать нечего
     Surface(color = MaterialTheme.colorScheme.surfaceContainer, shadowElevation = 12.dp) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
         ) {
-            Button(onClick = onRespond, modifier = Modifier.weight(1f)) {
-                Text(
-                    stringResource(
-                        if (isSent) R.string.action_open_again else R.string.action_respond,
-                    ),
-                )
-            }
+            GlowButton(
+                text = stringResource(
+                    if (isSent) R.string.action_open_again else R.string.action_respond,
+                ),
+                onClick = onRespond,
+                modifier = Modifier.weight(1f),
+            )
             if (!isSent) FavoriteButton(isFavorite = status != null, onClick = onFavoriteClick)
         }
     }

@@ -49,6 +49,7 @@ fun FilterSheet(
     onDismiss: () -> Unit,
 ) {
     var salary by rememberSaveable { mutableStateOf(filter.minSalary?.toString().orEmpty()) }
+    var maxSalary by rememberSaveable { mutableStateOf(filter.maxSalary?.toString().orEmpty()) }
     var onlyWithSalary by rememberSaveable { mutableStateOf(filter.onlyWithSalary) }
     var onlyKazakhstan by rememberSaveable { mutableStateOf(filter.onlyKazakhstan) }
     var level by rememberSaveable { mutableStateOf(filter.level) }
@@ -66,18 +67,9 @@ fun FilterSheet(
         ) {
             Text(stringResource(R.string.filters), style = MaterialTheme.typography.titleLarge)
 
-            OutlinedTextField(
-                value = salary,
-                // Только цифры и не больше 8 знаков, чтобы число поместилось в Int.
-                onValueChange = { text -> salary = text.filter { it in '0'..'9' }.take(8) },
-                label = { Text(stringResource(R.string.filter_salary)) },
-                suffix = { Text(currencySign(TENGE)) },
-                supportingText = {
-                    Text(stringResource(R.string.filter_salary_help))
-                },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+            SalaryField(salary, { salary = it }, R.string.filter_salary, R.string.filter_salary_help)
+            SalaryField(
+                maxSalary, { maxSalary = it }, R.string.filter_max, R.string.filter_max_help,
             )
 
             SwitchRow(R.string.filter_only_salary, onlyWithSalary) { onlyWithSalary = it }
@@ -98,7 +90,7 @@ fun FilterSheet(
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = { onApply(VacancyFilter(sortBySalary = filter.sortBySalary)) }) {
+                TextButton(onClick = { onApply(VacancyFilter.NONE.copy(sortBySalary = filter.sortBySalary)) }) {
                     Text(stringResource(R.string.action_reset_filters))
                 }
                 Button(
@@ -106,6 +98,7 @@ fun FilterSheet(
                         onApply(
                             VacancyFilter(
                                 minSalary = salary.toIntOrNull()?.takeIf { it > 0 },
+                                maxSalary = maxSalary.toIntOrNull()?.takeIf { it > 0 },
                                 onlyWithSalary = onlyWithSalary,
                                 level = level,
                                 onlyKazakhstan = onlyKazakhstan,
@@ -132,4 +125,24 @@ private fun SwitchRow(@StringRes title: Int, isOn: Boolean, onChange: (Boolean) 
         Text(stringResource(title), modifier = Modifier.weight(1f))
         Switch(checked = isOn, onCheckedChange = null)
     }
+}
+
+@Composable
+private fun SalaryField(
+    value: String,
+    onChange: (String) -> Unit,
+    @StringRes title: Int,
+    @StringRes help: Int,
+) {
+    OutlinedTextField(
+        value = value,
+        // Только цифры и не больше 8 знаков, чтобы число поместилось в Int.
+        onValueChange = { text -> onChange(text.filter { it in '0'..'9' }.take(8)) },
+        label = { Text(stringResource(title)) },
+        suffix = { Text(currencySign(TENGE)) },
+        supportingText = { Text(stringResource(help)) },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
 }

@@ -1,13 +1,14 @@
 package com.example.jobradar.ui
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -18,100 +19,97 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.jobradar.R
 
-/** Тёмно-сливовая шапка одинакова в обеих темах, поэтому цвета вынесены отдельно. */
-val HeaderBrush = Brush.linearGradient(
-    listOf(Color(0xFF1C0A30), Color(0xFF46136B), Color(0xFFA01B73)),
-)
-val OnHeader = Color.White
-val OnHeaderMuted = Color(0xFFE3CFEF)
+val Ink = Color(0xFF1B1B1B)
+val Night = Color(0xFF1F1F1F)
+val Panel = Color(0xFF151515)
+val PanelLight = Color(0xFF2C2C2C)
+val Sage = Color(0xFFCDDCCB)
+val Lemon = Color(0xFFEEEFA4)
+val Lavender = Color(0xFFD2D5EE)
+val Rose = Color(0xFFEBCCE1)
 
-private val LightColors = lightColorScheme(
-    primary = Color(0xFFCB1568),
-    onPrimary = Color.White,
-    primaryContainer = Color(0xFFFFDCE9),
-    onPrimaryContainer = Color(0xFF6B0635),
-    secondaryContainer = Color(0xFFFFDCE9),
-    onSecondaryContainer = Color(0xFF6B0635),
-    tertiaryContainer = Color(0xFFD9F5E6),
-    onTertiaryContainer = Color(0xFF0B5335),
-    background = Color(0xFFF7F4F8),
-    onBackground = Color(0xFF1C0F26),
-    surface = Color(0xFFF7F4F8),
-    onSurface = Color(0xFF1C0F26),
-    surfaceVariant = Color(0xFFEEE8F1),
-    onSurfaceVariant = Color(0xFF665A70),
-    surfaceContainer = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFFFFFFF),
-    outline = Color(0xFF94879F),
-    outlineVariant = Color(0xFFE2D9E7),
-    error = Color(0xFFB3261E),
-    errorContainer = Color(0xFFFFE0DB),
-    onErrorContainer = Color(0xFF5C120D),
-)
+/** Полоса прогресса и главные кнопки. */
+val GlowBrush = Brush.horizontalGradient(listOf(Lemon, Sage, Lavender))
 
-private val DarkColors = darkColorScheme(
-    primary = Color(0xFFFF7FB2),
-    onPrimary = Color(0xFF4F0327),
-    primaryContainer = Color(0xFF6E1543),
-    onPrimaryContainer = Color(0xFFFFDCE9),
-    secondaryContainer = Color(0xFF6E1543),
-    onSecondaryContainer = Color(0xFFFFDCE9),
-    tertiaryContainer = Color(0xFF124A33),
-    onTertiaryContainer = Color(0xFFBDF0D5),
-    background = Color(0xFF130A1C),
-    onBackground = Color(0xFFF1E8F5),
-    surface = Color(0xFF130A1C),
-    onSurface = Color(0xFFF1E8F5),
-    surfaceVariant = Color(0xFF33253F),
-    onSurfaceVariant = Color(0xFFC3B5CC),
-    surfaceContainer = Color(0xFF21152C),
-    surfaceContainerLow = Color(0xFF21152C),
-    outline = Color(0xFF8D7E98),
-    outlineVariant = Color(0xFF3E2F4A),
-    error = Color(0xFFFFB4AB),
-    errorContainer = Color(0xFF6B1D17),
-    onErrorContainer = Color(0xFFFFDAD5),
+/**
+ * Мягкое свечение: на шалфейный фон ложатся размытые пятна, жёлтое сверху справа
+ * и лавандовое снизу. Рисуется по размеру элемента, поэтому подходит и шапке, и карточке.
+ */
+fun Modifier.glow(): Modifier = drawBehind {
+    fun spot(color: Color, x: Float, y: Float, radius: Float) = drawRect(
+        Brush.radialGradient(
+            colors = listOf(color, color.copy(alpha = 0f)),
+            center = Offset(size.width * x, size.height * y),
+            radius = size.maxDimension * radius,
+        ),
+    )
+    drawRect(Sage)
+    spot(Lavender, x = 0.55f, y = 1f, radius = 0.75f)
+    spot(Lemon, x = 0.95f, y = 0.05f, radius = 0.6f)
+}
+
+/** Приложение всегда тёмное: пастельное свечение видно только на тёмном фоне. */
+private val AppColors = darkColorScheme(
+    primary = Sage,
+    onPrimary = Ink,
+    primaryContainer = Lavender,
+    onPrimaryContainer = Ink,
+    secondaryContainer = Lavender,
+    onSecondaryContainer = Ink,
+    tertiaryContainer = Color(0xFF3A3D22),
+    onTertiaryContainer = Lemon,
+    background = Night,
+    onBackground = Color(0xFFF2F2EE),
+    surface = Night,
+    onSurface = Color(0xFFF2F2EE),
+    surfaceVariant = PanelLight,
+    onSurfaceVariant = Color(0xFFB3B3AD),
+    surfaceContainer = Panel,
+    surfaceContainerLow = Panel,
+    surfaceContainerHigh = Color(0xFF242424),
+    surfaceContainerHighest = PanelLight,
+    outline = Color(0xFF7D7D78),
+    outlineVariant = Color(0xFF3B3B3B),
+    error = Rose,
+    onError = Ink,
+    errorContainer = Color(0xFF45303F),
+    onErrorContainer = Rose,
 )
 
 private val Onest = FontFamily(
+    Font(R.font.onest_light, FontWeight.Light),
     Font(R.font.onest_regular, FontWeight.Normal),
     Font(R.font.onest_medium, FontWeight.Medium),
     Font(R.font.onest_semibold, FontWeight.SemiBold),
     Font(R.font.onest_bold, FontWeight.Bold),
 )
-private val Unbounded = FontFamily(Font(R.font.unbounded_semibold, FontWeight.SemiBold))
 
 private fun onest(size: Int, line: Int, weight: FontWeight = FontWeight.Normal) =
     TextStyle(fontFamily = Onest, fontWeight = weight, fontSize = size.sp, lineHeight = line.sp)
 
 private val AppTypography = Typography(
-    // Unbounded только для крупных заголовков, весь остальной текст набран Onest.
-    headlineMedium = TextStyle(
-        fontFamily = Unbounded,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 22.sp,
-        lineHeight = 29.sp,
-    ),
-    headlineSmall = onest(24, 30, FontWeight.Bold),
-    titleLarge = onest(20, 26, FontWeight.Bold),
-    titleMedium = onest(17, 23, FontWeight.SemiBold),
-    titleSmall = onest(15, 20, FontWeight.SemiBold),
+    headlineLarge = onest(34, 40, FontWeight.Light),
+    headlineMedium = onest(28, 34, FontWeight.Light),
+    headlineSmall = onest(25, 31, FontWeight.Medium),
+    titleLarge = onest(21, 27, FontWeight.Medium),
+    titleMedium = onest(17, 23, FontWeight.Medium),
+    titleSmall = onest(15, 20, FontWeight.Medium),
     bodyLarge = onest(16, 25),
-    bodyMedium = onest(14, 20),
+    bodyMedium = onest(15, 21),
     bodySmall = onest(13, 18),
-    labelLarge = onest(15, 20, FontWeight.SemiBold),
+    labelLarge = onest(15, 20, FontWeight.Medium),
     labelMedium = onest(13, 17, FontWeight.Medium),
-    labelSmall = onest(12, 16, FontWeight.Medium),
+    labelSmall = onest(12, 16),
 )
 
 @Composable
 fun JobRadarTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = if (isSystemInDarkTheme()) DarkColors else LightColors,
+        colorScheme = AppColors,
         shapes = Shapes(
-            small = RoundedCornerShape(8.dp),
-            medium = RoundedCornerShape(14.dp),
-            large = RoundedCornerShape(22.dp),
+            small = RoundedCornerShape(10.dp),
+            medium = RoundedCornerShape(18.dp),
+            large = RoundedCornerShape(28.dp),
         ),
         typography = AppTypography,
         content = content,

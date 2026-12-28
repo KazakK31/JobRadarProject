@@ -13,22 +13,22 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,6 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -46,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import com.example.jobradar.R
 import com.example.jobradar.model.ApplicationStatus
 import com.example.jobradar.model.Salary
+import com.example.jobradar.model.SourceId
 import com.example.jobradar.model.Vacancy
 import com.example.jobradar.model.VacancyItem
 
@@ -64,50 +66,50 @@ fun VacancyCard(
     val vacancy = item.vacancy
     val status = item.application?.status
     val isSent = status != null && status != ApplicationStatus.SAVED
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shadowElevation = 1.dp,
+    Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
-            .clickable(onClick = onClick),
+            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .clickable(onClick = onClick)
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Column(
-            modifier = Modifier.padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Text(
-                        text = vacancy.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        maxLines = 3,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    SalaryText(vacancy.salary)
-                }
-                if (onFavoriteClick != null && !isSent) {
-                    FavoriteButton(
-                        isFavorite = item.application != null,
-                        // Вакансию с заметкой одним касанием не удаляем, а открываем.
-                        onClick = {
-                            if (item.application?.note.isNullOrEmpty()) onFavoriteClick() else onClick()
-                        },
-                    )
-                }
+            Text(
+                text = vacancy.title,
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            if (onFavoriteClick != null && !isSent) {
+                FavoriteButton(
+                    isFavorite = item.application != null,
+                    // Вакансию с заметкой одним касанием не удаляем, а открываем.
+                    onClick = {
+                        if (item.application?.note.isNullOrEmpty()) onFavoriteClick() else onClick()
+                    },
+                )
             }
-            CompanyRow(vacancy)
-            VacancyTags(vacancy)
-            if (status != null && isSent) StageTrack(status)
-            item.application?.note?.ifEmpty { null }?.let { NoteText(it) }
-            if (onRespond != null && !isSent) {
-                Button(onClick = onRespond, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.action_respond))
-                }
+        }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        SalaryText(vacancy.salary)
+        CompanyRow(vacancy)
+        VacancyTags(vacancy)
+        if (status != null && isSent) StageTrack(status)
+        item.application?.note?.ifEmpty { null }?.let { NoteText(it) }
+        if (onRespond != null && !isSent) {
+            Button(
+                onClick = onRespond,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(R.string.action_respond))
             }
         }
     }
@@ -118,7 +120,7 @@ fun SalaryText(salary: Salary?, modifier: Modifier = Modifier) {
     Text(
         text = salaryText(salary),
         style = if (salary != null) {
-            MaterialTheme.typography.titleLarge
+            MaterialTheme.typography.headlineSmall
         } else {
             MaterialTheme.typography.bodyMedium
         },
@@ -147,8 +149,8 @@ fun CompanyRow(vacancy: Vacancy) {
             )
             Text(
                 text = listOfNotNull(
-                    vacancy.location.ifBlank { stringResource(R.string.location_anywhere) },
-                    vacancy.publishedAt?.toDay(),
+                    locationText(vacancy.locations),
+                    dayText(vacancy.publishedAt),
                 ).joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -163,14 +165,14 @@ fun CompanyRow(vacancy: Vacancy) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun VacancyTags(vacancy: Vacancy) {
-    if (vacancy.level == null && !vacancy.isRemote && !vacancy.forKazakhstan) return
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
+        if (vacancy.source == SourceId.EXAMPLES) Tag(stringResource(R.string.tag_example))
         vacancy.level?.let { Tag(stringResource(it.label)) }
         if (vacancy.isRemote) Tag(stringResource(R.string.tag_remote))
-        if (vacancy.forKazakhstan) Tag(stringResource(R.string.tag_kazakhstan), isAccent = true)
+        if (vacancy.forKazakhstan && vacancy.source == SourceId.HIMALAYAS) Tag(stringResource(R.string.tag_kazakhstan), isAccent = true)
     }
 }
 
@@ -208,15 +210,18 @@ fun FavoriteButton(isFavorite: Boolean, onClick: () -> Unit) {
                 if (isFavorite) R.string.action_saved else R.string.action_save,
             ),
             tint = if (isFavorite) {
-                MaterialTheme.colorScheme.primary
+                Rose
             } else {
-                MaterialTheme.colorScheme.outline
+                MaterialTheme.colorScheme.onSurfaceVariant
             },
         )
     }
 }
 
-/** Шкала отклика: отклик отправлен → интервью → оффер. Отказ красит её в красный. */
+/**
+ * Шкала отклика: отправлен → интервью → оффер. Светящаяся полоса заполняется по этапам.
+ * Отказ закрашивает её розовым.
+ */
 @Composable
 fun StageTrack(status: ApplicationStatus, modifier: Modifier = Modifier) {
     val isRejected = status == ApplicationStatus.REJECTED
@@ -225,35 +230,50 @@ fun StageTrack(status: ApplicationStatus, modifier: Modifier = Modifier) {
         ApplicationStatus.INTERVIEW,
         ApplicationStatus.OFFER,
     )
-    val activeColor =
-        if (isRejected) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+    val progress = if (isRejected) 1f else (stages.indexOf(status) + 1) / stages.size.toFloat()
 
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            stages.forEach { stage ->
-                val isPassed = isRejected || stage.ordinal <= status.ordinal
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(5.dp)
-                        .clip(CircleShape)
-                        .background(
-                            if (isPassed) activeColor else MaterialTheme.colorScheme.surfaceVariant,
-                        ),
-                )
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(18.dp)
+                .clip(MaterialTheme.shapes.small)
+                .background(MaterialTheme.colorScheme.surfaceVariant),
+        ) {
+            Box(
+                Modifier
+                    .fillMaxWidth(progress)
+                    .fillMaxHeight()
+                    .clip(MaterialTheme.shapes.small)
+                    .background(if (isRejected) SolidColor(Rose) else GlowBrush),
+            )
+        }
+        if (isRejected) {
+            Text(stringResource(status.label), style = MaterialTheme.typography.labelMedium, color = Rose)
+        } else {
+            Row {
+                stages.forEach { stage ->
+                    Text(
+                        text = stringResource(stage.label),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (stage == status) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.outline
+                        },
+                        textAlign = TextAlign.End,
+                        maxLines = 1,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
             }
         }
-        Text(
-            text = stringResource(status.label),
-            style = MaterialTheme.typography.labelLarge,
-            color = activeColor,
-        )
     }
 }
 
 /** Пока вакансии загружаются, видны мерцающие заготовки карточек. */
 @Composable
-fun LoadingCards(modifier: Modifier = Modifier) {
+fun LoadingCard(modifier: Modifier = Modifier) {
     val loadingText = stringResource(R.string.loading)
     val alpha by rememberInfiniteTransition(label = "loading").animateFloat(
         initialValue = 0.45f,
@@ -263,29 +283,29 @@ fun LoadingCards(modifier: Modifier = Modifier) {
     )
     Column(
         modifier = modifier
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp)
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .padding(20.dp)
+            .alpha(alpha)
             .semantics { contentDescription = loadingText },
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Bone(widthPart = 0.8f, height = 18.dp)
+        Bone(widthPart = 0.5f, height = 26.dp)
+        Bone(widthPart = 0.65f, height = 44.dp)
+    }
+}
+
+@Composable
+fun LoadingCards(modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        repeat(4) {
-            Surface(
-                shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.surfaceContainer,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier
-                        .padding(18.dp)
-                        .alpha(alpha),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Bone(widthPart = 0.8f, height = 18.dp)
-                    Bone(widthPart = 0.5f, height = 24.dp)
-                    Bone(widthPart = 0.65f, height = 40.dp)
-                }
-            }
-        }
+        repeat(4) { LoadingCard() }
     }
 }
 
@@ -300,19 +320,7 @@ private fun Bone(widthPart: Float, height: Dp) {
     )
 }
 
-@Composable
-fun LoadingView(modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-    ) {
-        CircularProgressIndicator()
-        Text(stringResource(R.string.loading), style = MaterialTheme.typography.bodyMedium)
-    }
-}
-
-/** Одно сообщение на весь экран: ошибка, пустой список, подсказка. */
+/** Сообщение: ошибка, пустой список, подсказка. */
 @Composable
 fun MessageView(
     title: String,
@@ -322,9 +330,7 @@ fun MessageView(
     onAction: () -> Unit = {},
 ) {
     Column(
-        modifier = modifier
-            .verticalScroll(rememberScrollState())
-            .padding(32.dp),
+        modifier = modifier.padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
     ) {
