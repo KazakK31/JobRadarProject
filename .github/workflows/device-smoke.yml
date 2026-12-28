@@ -23,8 +23,11 @@ jobs:
       - name: Prepare emulator
         run: |
           sudo chmod a+rw /dev/kvm
-          sdkmanager --install "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64"
-          echo no | avdmanager create avd --force --name jobradar_ci --package "system-images;android-35;google_apis;x86_64"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDK_MANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
+          test -x "$SDK_MANAGER" || { echo "Android SDK command-line tools unavailable"; exit 1; }
+          "$SDK_MANAGER" --sdk_root="$SDK_ROOT" --install "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64"
+          echo no | "$(dirname "$SDK_MANAGER")/avdmanager" create avd --force --name jobradar_ci --package "system-images;android-35;google_apis;x86_64"
       - name: Launch emulator and verify auth, guest and profile
         shell: bash
         run: |
