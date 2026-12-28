@@ -38,6 +38,7 @@ val SourceId.label: Int
     get() = when (this) {
         SourceId.HIMALAYAS -> R.string.source_himalayas
         SourceId.HEADHUNTER -> R.string.source_hh
+        SourceId.EXAMPLES -> R.string.source_examples
     }
 
 @get:StringRes

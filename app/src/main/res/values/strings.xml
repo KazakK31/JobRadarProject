@@ -114,4 +114,5 @@
         <item quantity="many">%1$d новых вакансий</item>
         <item quantity="other">%1$d новых вакансий</item>
     </plurals>
+    <string name="source_examples">Examples</string>
 </resources>
