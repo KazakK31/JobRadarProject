@@ -53,6 +53,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.jobradar.R
+import com.example.jobradar.Language
 import com.example.jobradar.model.LoadError
 import com.example.jobradar.model.VacancyFilter
 import com.example.jobradar.model.VacancyItem
@@ -77,11 +78,27 @@ fun SearchScreen(
     onVacancyClick: (String) -> Unit,
     onFavoriteClick: (VacancyItem) -> Unit,
     onRespond: (VacancyItem) -> Unit,
+    language: Language,
+    onLanguageChange: (Language) -> Unit,
+    onProfileClick: () -> Unit,
+    onSearchDone: () -> Unit,
+    onClearHistory: () -> Unit,
 ) {
     var showFilters by rememberSaveable { mutableStateOf(false) }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        SearchHeader(state, onTextChange, onOpenFilters = { showFilters = true })
+        if (LocalConfiguration.current.screenHeightDp < 620) {
+            SearchHeader(state, onTextChange, onOpenFilters = { showFilters = true })
+        } else {
+            SearchHero(
+                state, language, onLanguageChange, onProfileClick,
+                onTextChange, onSearchDone, onOpenFilters = { showFilters = true },
+            )
+            if (state.text.isBlank()) StackTiles(state.text, onTextChange)
+            if (state.text.isBlank() && state.recent.isNotEmpty()) {
+                RecentSearches(state.recent, onTextChange, onClearHistory)
+            }
+        }
 
         val full = Modifier.fillMaxSize()
         when (state.content) {
@@ -164,7 +181,7 @@ private fun SearchHeader(
             SearchField(state.text, onTextChange, Modifier.weight(1f))
             FilterButton(state.filter.activeCount, onOpenFilters)
         }
-        if (!isCompact) StackRow(selectedText = state.text, onSelect = onTextChange)
+        if (!isCompact) StackTiles(selectedText = state.text, onSelect = onTextChange)
     }
 }
 

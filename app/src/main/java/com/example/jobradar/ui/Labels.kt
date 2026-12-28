@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.example.jobradar.R
 import com.example.jobradar.model.ApplicationStatus
+import com.example.jobradar.model.AuthError
 import com.example.jobradar.model.Level
 import com.example.jobradar.model.LoadError
 import com.example.jobradar.model.Salary
@@ -85,3 +86,13 @@ private val DAY_TIME = DateTimeFormatter.ofPattern("d MMM, HH:mm", Locale.forLan
 
 fun Instant.toDay(): String = DAY.format(atZone(ZoneId.systemDefault()))
 fun Instant.toDayTime(): String = DAY_TIME.format(atZone(ZoneId.systemDefault()))
+
+@get:StringRes
+val AuthError.message: Int
+    get() = when (this) {
+        AuthError.EMPTY_NAME -> R.string.auth_empty_name
+        AuthError.BAD_EMAIL -> R.string.auth_bad_email
+        AuthError.SHORT_PASSWORD -> R.string.auth_short_password
+        AuthError.EMAIL_TAKEN -> R.string.auth_email_taken
+        AuthError.WRONG_LOGIN -> R.string.auth_wrong_login
+    }

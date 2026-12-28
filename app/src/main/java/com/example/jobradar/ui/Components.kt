@@ -147,7 +147,7 @@ fun CompanyRow(vacancy: Vacancy) {
             )
             Text(
                 text = listOfNotNull(
-                    vacancy.location.ifBlank { stringResource(R.string.location_anywhere) },
+                    vacancy.locations.joinToString(", ").ifBlank { stringResource(R.string.location_anywhere) },
                     vacancy.publishedAt?.toDay(),
                 ).joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,

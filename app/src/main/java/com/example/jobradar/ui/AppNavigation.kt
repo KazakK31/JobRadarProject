@@ -1,4 +1,3 @@
-
 package com.example.jobradar.ui
 
 import android.content.ActivityNotFoundException
@@ -19,6 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -45,6 +45,13 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.jobradar.R
+import com.example.jobradar.Language
+import com.example.jobradar.feature.auth.AuthScreen
+import com.example.jobradar.feature.auth.AuthViewModel
+import com.example.jobradar.feature.auth.Session
+import com.example.jobradar.feature.profile.ProfileScreen
+import com.example.jobradar.feature.profile.ProfileActions
+import com.example.jobradar.feature.profile.ProfileViewModel
 import com.example.jobradar.feature.ARG_VACANCY_ID
 import com.example.jobradar.feature.AppViewModelFactory
 import com.example.jobradar.feature.applications.ApplicationsScreen
@@ -64,13 +71,34 @@ private enum class Tab(
     SEARCH("search", R.string.tab_search, Icons.Filled.Search),
     FAVORITES("favorites", R.string.tab_favorites, Icons.Filled.Favorite),
     APPLICATIONS("applications", R.string.tab_applications, Icons.Filled.Email),
+    PROFILE("profile", R.string.tab_profile, Icons.Filled.Person),
 }
 
 private const val DETAILS = "details"
 
 /** На телефоне вкладки снизу, на широком экране (от 600 dp) сбоку. */
 @Composable
-fun AppNavigation() {
+fun AppRoot(language: Language, onLanguageChange: (Language) -> Unit) {
+    val auth: AuthViewModel = viewModel(factory = AppViewModelFactory)
+    val session by auth.session.collectAsStateWithLifecycle()
+    val state by auth.uiState.collectAsStateWithLifecycle()
+    when (session) {
+        Session.LOADING -> LoadingCards(Modifier.fillMaxSize())
+        Session.SIGNED_OUT -> AuthScreen(
+            state = state,
+            language = language,
+            onLanguageChange = onLanguageChange,
+            onLogin = auth::login,
+            onRegister = auth::register,
+            onGuest = auth::continueAsGuest,
+            onEdit = auth::clearError,
+        )
+        Session.ACTIVE -> AppNavigation(language, onLanguageChange)
+    }
+}
+
+@Composable
+fun AppNavigation(language: Language, onLanguageChange: (Language) -> Unit) {
     val navController = rememberNavController()
     val currentEntry by navController.currentBackStackEntryAsState()
     val currentRoute = currentEntry?.destination?.route
@@ -110,7 +138,7 @@ fun AppNavigation() {
                     .fillMaxSize()
                     .padding(innerPadding),
             ) {
-                if (isWide) {
+                if (isWide && showTabs) {
                     NavigationRail(
                         containerColor = MaterialTheme.colorScheme.surfaceContainer,
                         windowInsets = WindowInsets.safeDrawing.only(
@@ -135,6 +163,8 @@ fun AppNavigation() {
                 Screens(
                     navController = navController,
                     modifier = Modifier.weight(1f),
+                    language = language,
+                    onLanguageChange = onLanguageChange,
                 )
             }
         }
@@ -146,6 +176,8 @@ fun AppNavigation() {
 private fun Screens(
     navController: NavHostController,
     modifier: Modifier,
+    language: Language,
+    onLanguageChange: (Language) -> Unit,
 ) {
     val context = LocalContext.current
 
@@ -184,7 +216,15 @@ private fun Screens(
                 onFilterChange = viewModel::onFilterChange,
                 onRefresh = viewModel::refresh,
                 onLoadMore = viewModel::loadMore,
-                onVacancyClick = openDetails,
+                onVacancyClick = { id ->
+                    viewModel.rememberSearch()
+                    openDetails(id)
+                },
+                language = language,
+                onLanguageChange = onLanguageChange,
+                onProfileClick = { navController.openTab(Tab.PROFILE) },
+                onSearchDone = viewModel::rememberSearch,
+                onClearHistory = viewModel::clearHistory,
                 onFavoriteClick = viewModel::onFavoriteClick,
                 onRespond = {
                     openVacancy(it, viewModel::onRespond)
@@ -218,6 +258,25 @@ private fun Screens(
                 state,
                 viewModel::select,
                 openDetails,
+            )
+        }
+
+        composable(Tab.PROFILE.route) {
+            val profile: ProfileViewModel = viewModel(factory = AppViewModelFactory)
+            val state by profile.uiState.collectAsStateWithLifecycle()
+            ProfileScreen(
+                state = state,
+                language = language,
+                actions = ProfileActions(
+                    onLanguageChange = onLanguageChange,
+                    onSourceClick = profile::setSource,
+                    onNotificationsChange = profile::setNotificationsOn,
+                    onCheckNow = { profile.checkNow() },
+                    onSaveProfile = profile::saveProfile,
+                    onSignInClick = profile::logout,
+                    onLogout = profile::logout,
+                    onDeleteAccount = profile::deleteAccount,
+                ),
             )
         }
 

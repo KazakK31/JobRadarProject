@@ -367,7 +367,7 @@ private fun Block(title: String, content: @Composable () -> Unit) {
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium,
-            color = Lavender,
+            color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.padding(bottom = 10.dp),
         )
         content()
@@ -391,6 +391,6 @@ private fun GlowCard(content: @Composable () -> Unit) {
 private fun DarkButton(text: String, onClick: () -> Unit) {
     Button(
         onClick = onClick,
-        colors = ButtonDefaults.buttonColors(containerColor = Panel, contentColor = Lemon),
+        colors = ButtonDefaults.buttonColors(containerColor = Ink, contentColor = Lemon),
     ) { Text(text) }
 }

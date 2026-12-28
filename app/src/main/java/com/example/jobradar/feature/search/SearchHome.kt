@@ -219,7 +219,7 @@ internal fun StackTiles(selectedText: String, onSelect: (String) -> Unit) {
     ) {
         STACKS.forEach { stack ->
             val isSelected = selectedText.trim().equals(stack.query, ignoreCase = true)
-            val textColor = if (isSelected) Ink else stack.color
+            val textColor = if (isSelected) Ink else MaterialTheme.colorScheme.onSurface
             Column(
                 modifier = Modifier
                     .clip(MaterialTheme.shapes.large)
